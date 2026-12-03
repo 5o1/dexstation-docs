@@ -1,0 +1,7 @@
+{{- $name := .Get 0 -}}
+{{- $path := printf "icons/%s.svg" $name -}}
+{{- if not (fileExists (printf "static/%s" $path)) -}}
+  {{- errorf "Missing console icon %s in %s" $name .Page.Path -}}
+{{- end -}}
+<img class="console-control-icon" src="{{ $path | relURL }}" width="22" height="22" alt="">
+{{- /* The neighboring control label provides the accessible name. */ -}}

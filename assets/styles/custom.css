@@ -1,0 +1,39 @@
+.markdown img.console-control-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: .35rem;
+}
+.markdown .console-capture {
+  margin: 1.5rem 0;
+}
+.markdown .console-capture img {
+  display: block;
+  width: 100%;
+  border-radius: .35rem;
+}
+.markdown .console-capture figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme$="auto"] .markdown img.console-control-icon {
+    filter: invert(1);
+  }
+}
+.markdown :is(td, th) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 44rem) {
+  .markdown table:has(> thead > tr > th:nth-child(2):last-child) th:first-child {
+    width: 34%;
+  }
+  .markdown table:has(> thead > tr > th:nth-child(4)) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .markdown table:has(> thead > tr > th:nth-child(4)) :is(td, th) {
+    min-width: 7rem;
+    overflow-wrap: normal;
+  }
+}

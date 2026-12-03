@@ -1,0 +1,28 @@
+baseURL = '/'
+title = 'dexstation'
+theme = 'hugo-book'
+defaultContentLanguage = 'en'
+
+[languages.en]
+label = 'English'
+locale = 'en-US'
+contentDir = 'content/en'
+weight = 1
+
+[languages.zh]
+label = '中文'
+locale = 'zh-CN'
+contentDir = 'content/zh'
+weight = 2
+
+[languages.ja]
+label = '日本語'
+locale = 'ja-JP'
+contentDir = 'content/ja'
+weight = 3
+
+[params]
+BookSection = 'docs'
+BookTheme = 'auto'
+BookBreadcrumbs = true
+BookPortableLinks = 'error'

@@ -1,0 +1,8 @@
+{{- $path := printf "images/%s.png" (.Get 0) -}}
+{{- if not (fileExists (printf "static/%s" $path)) -}}
+  {{- errorf "Missing console screenshot %s in %s" $path .Page.Path -}}
+{{- end -}}
+<figure class="console-capture">
+  <a href="{{ $path | relURL }}"><img src="{{ $path | relURL }}" alt="{{ .Get 1 }}" loading="lazy"></a>
+  {{- with .Get 2 }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
