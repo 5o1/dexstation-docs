@@ -1,4 +1,10 @@
-{{- $file := resources.Get (printf "reference/%s" (.Get 0)) -}}
+{{- $name := .Get 0 -}}
+{{- $language := .Page.Language.Lang -}}
+{{- $path := printf "reference/%s" $name -}}
+{{- if and (ne $language "en") (strings.HasSuffix $name ".md") -}}
+  {{- $path = printf "reference/%s/%s" $language $name -}}
+{{- end -}}
+{{- $file := resources.Get $path -}}
 {{- if not $file -}}
   {{- errorf "Missing generated reference %s in %s" (.Get 0) .Page.Path -}}
 {{- else -}}

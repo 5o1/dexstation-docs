@@ -15,17 +15,11 @@ locale = 'zh-CN'
 contentDir = 'content/zh'
 weight = 2
 
-[languages.zh.params]
-BookSection = "*"
-
 [languages.ja]
 label = '日本語'
 locale = 'ja-JP'
 contentDir = 'content/ja'
 weight = 3
-
-[languages.ja.params]
-BookSection = "*"
 
 [params]
 BookSection = 'docs'

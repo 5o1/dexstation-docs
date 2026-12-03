@@ -1,6 +1,6 @@
 # dexstation documentation
 
-English is the source language for the dexstation documentation site. Chinese and Japanese have landing pages for future translations.
+English is the source language for the dexstation documentation site. Simplified Chinese and Japanese use the same page tree and share code samples, icons, and screenshots.
 
 Build with Hugo v0.160 extended and [Hugo Book v0.16.0](https://github.com/alex-shpak/hugo-book/releases/tag/v0.16.0).
 
@@ -17,3 +17,5 @@ The plugin, API, and configuration references follow dexstation public commit `1
 ```sh
 python3 scripts/generate_reference.py /path/to/dexstation_public
 ```
+
+The translations of the generated English tables are in `assets/reference/zh/` and `assets/reference/ja/`. Update their rows alongside any changes to the English tables.
