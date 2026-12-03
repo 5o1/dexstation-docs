@@ -1,0 +1,10 @@
+{{- $file := resources.Get (printf "reference/%s" (.Get 0)) -}}
+{{- if not $file -}}
+  {{- errorf "Missing generated reference %s in %s" (.Get 0) .Page.Path -}}
+{{- else -}}
+  {{- with .Get 1 -}}
+    {{- highlight (strings.TrimSpace $file.Content) . -}}
+  {{- else -}}
+    {{- $.Page.RenderString (dict "display" "block") $file.Content -}}
+  {{- end -}}
+{{- end -}}
