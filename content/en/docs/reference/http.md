@@ -26,7 +26,7 @@ The method and path columns come from `tests/fixtures/golden/routes.json` at pub
 | `seed` | Optional nonnegative integer for scene randomization. |
 | `scene_variant` | `full` for collection or `free-space` for debugging with recording disabled. |
 | `clock` | Simulation clock policy when the source exposes it. Use the declared values in `config.session_option_declarations.clock`. |
-| `duration_s` | Optional positive session duration in seconds. It maps to `duration` in the accepted configuration. `null` means unlimited. |
+| `duration_s` | Optional positive session duration in seconds. It maps to `duration` in the accepted configuration. Use `null` for an unlimited session. |
 | `rate_hz` | Positive integer observation rate. Use the configured recording rate for aligned rendered video. |
 | `replay`, `loop_replay` | Replay input path on the service host, and whether to loop where supported. |
 | `episode` | Saved episode ID. The service derives replay input and session settings from the recording. |
@@ -81,7 +81,7 @@ Repeat the episode GET until integrity is `passed` or `failed`. This is a projec
 
 ```json
 {
-  "id": "empty~session-20261204-051822-565a96~episode-000000",
+  "id": "empty~session-20261204-054911-666511~episode-000000",
   "voided": false,
   "integrity": "passed"
 }

@@ -7,7 +7,7 @@ weight: 10
 
 The top row sets up and runs the session. The next row holds recording, tools, view switches, and stream status. The pane grid shows cameras and live state. The footer holds the camera-only switch, per-input health, and command limit counters.
 
-{{< capture "simulation-console" "Empty table running in Simulation with CAM 3, Table top, Arms and hands, and Status panes" "Empty table with the AR5 / G20 bimanual bench. The capture browser shows the live camera panes in black." >}}
+{{< capture "simulation-console" "Empty table running in Simulation with CAM 3, Table top, Arms and hands, and Status panes" "Empty table runs on the AR5 / G20 bimanual bench with all four parts following UDP commands." >}}
 
 ## Session row
 
@@ -68,7 +68,7 @@ Each grid pane has a title bar with these controls.
 
 Select {{< control "cameras-only" >}} **Show cameras only** in the footer. Cameras and pinned panes get equal 16:9 slots. Select **Show all panes** in the same spot to return to the normal grid. The individual view switches pause while this layout is active.
 
-{{< capture "camera-only" "Camera-only layout showing the main and overhead camera views with Arms and hands pinned" "Camera-only view with ARMS AND HANDS pinned. The footer button is pressed." >}}
+{{< capture "camera-only" "Camera-only layout showing the main and overhead camera views with Arms and hands pinned" "ARMS AND HANDS stays visible because it is pinned. The footer button is pressed." >}}
 
 ### ARMS AND HANDS colors and Init
 
@@ -76,11 +76,11 @@ The legend lists the colors currently in use. **Takeover** is the transition fro
 
 | Legend | Meaning |
 | --- | --- |
-| Gray · **Off** | Part is off or no state applies. |
-| Yellow · **Waiting** | Part is matching, holding, recovering, or waiting for a readiness condition. |
+| Gray · **Off** | The part is off or has no active state. |
+| Yellow · **Waiting** | The part is matching, holding, recovering, or waiting for a readiness condition. |
 | Yellow · **Initializing** | An Init operation is running for this part. |
-| Green · **Following** | Part is following commands. |
-| Red · **Fault** | Part reports an error or disconnection. In a live simulation this can also mean a missing or stale input. |
+| Green · **Following** | The part is following commands. |
+| Red · **Fault** | The part reports an error or disconnection. In a simulation with live input, an unavailable command stream also shows **Fault**, including before its first packet. |
 
 The Init controls appear when the active mode offers arm or hand initialization. Hover or focus to read the action before selecting it.
 

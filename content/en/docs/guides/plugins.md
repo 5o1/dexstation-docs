@@ -64,7 +64,7 @@ A task plugin packages a task profile, Python hooks, and optional browser views.
    }
    ```
 
-5. From the package root, run `python -m pip install .` in the interpreter environment used by dexstation. Run `dexstation task validate cube_lab --json` and restart the server. the task appears in `GET /api/v1/config`, `GET /api/v1/tasks/cube_lab/cells` resolves the module URL, and the cell shows the current height during a simulation.
+5. From the package root, run `python -m pip install .` in the interpreter environment used by dexstation. Run `dexstation task validate cube_lab --json` and restart the server. The task appears in `GET /api/v1/config`, `GET /api/v1/tasks/cube_lab/cells` resolves the module URL, and the cell shows the current height during a simulation.
 
 ## Add hooks and controls
 
@@ -87,7 +87,7 @@ A task plugin packages a task profile, Python hooks, and optional browser views.
 1. Implement `poll(now)`, `drain_events()`, `boundary()`, and `close()`. The source exposes `health.snapshot()`, `decode_errors`, and `received_packets`. Use the input contract's command and event values.
 2. Wrap its factory in `SourceEntry`. The factory gets a `SourceContext` containing accepted options, scene, mapper, motion profile, and initial state. Choose a clock and declare supported `modes`, such as `modes=("simulation",)`. A bench-dependent source can declare `requires={"workbench": ["ar5_08_g20_bench_bimanual"]}`.
 3. Use a `dexstation.sources` entry point for a standalone source. For a task-owned source, include the entry in `TaskPlugin.sources`, set `SourceCapabilities(task_declared=True)` when the source depends on the task declaration, and add that source's `id` and package `module` to the task's `sources` list. Point the `SourceEntry` factory at your module's `make_source(context)`.
-4. Restart and check `GET /api/v1/config`. the source is registered, and the console offers it for its declared mode and eligible bench. Select it for a simulation, then inspect input health and confirm that stopping the session closes the source. Discovery errors appear under `plugin_status.errors`.
+4. Restart and check `GET /api/v1/config`. The source is registered, and the console offers it for its declared mode and eligible bench. Select it for a simulation, then inspect input health and confirm that stopping the session closes the source. Discovery errors appear under `plugin_status.errors`.
 
 ### Example source for an idle simulation
 
@@ -133,4 +133,4 @@ Register it in `pyproject.toml`, reinstall the package, and restart the service.
 cube_idle = "cube_lab.idle:source_entry"
 ```
 
-`cube_idle` appears under **Input** in Simulation. The scene remains at rest and input counts remain zero.
+The **Input** menu in Simulation lists `cube_idle`. The scene remains at rest and input counts remain zero.

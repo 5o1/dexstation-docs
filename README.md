@@ -1,6 +1,6 @@
 # dexstation documentation
 
-English source for the dexstation documentation site. Chinese and Japanese have landing pages for future translations.
+English is the source language for the dexstation documentation site. Chinese and Japanese have landing pages for future translations.
 
 Build with Hugo v0.160 extended and [Hugo Book v0.16.0](https://github.com/alex-shpak/hugo-book/releases/tag/v0.16.0).
 

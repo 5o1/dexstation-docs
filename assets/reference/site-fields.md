@@ -2,18 +2,18 @@
 | --- | --- | --- | --- | --- |
 | `workspace` | string | — |  | Workspace path. An empty value selects the existing layout fallback. |
 | `conda_executable` | string | — |  | Conda executable exported to station launchers. |
-| `simulation` | object | — |  | simulation settings. |
+| `simulation` | object | — |  | Simulation settings. |
 | `simulation.python` | string | — |  | Simulation interpreter path. Empty selects the workspace interpreter. |
 | `simulation.resources` | string | — |  | Optional resource root for task assets. Leave empty to use the workspace. |
 | `physics` | object | — |  | Native collection physics settings. |
 | `physics.cpu_workers` | integer | — | minimum `0` | PhysX CPU dispatcher workers. Zero runs physics tasks on the calling thread. |
-| `compute` | object | — |  | compute settings. |
+| `compute` | object | — |  | Compute settings. |
 | `compute.ssh_profile` | string | — |  | Remote compute SSH profile exported by the shell resolver. |
 | `compute.remote_code` | string | — |  | Remote checkout path exported by the shell resolver. |
 | `compute.python` | string | — | deprecated | Legacy compatibility field. |
 | `compute.cuda_visible_devices` | string | — |  | CUDA device mask applied when no process mask is already set. |
 | `compute.render_device` | string | — |  | Renderer device selector exported to child processes. |
-| `station` | object | — |  | station settings. |
+| `station` | object | — |  | Station settings. |
 | `station.ssh_profile` | string | — | deprecated | Legacy compatibility field. |
 | `station.home` | string | — | deprecated | Legacy compatibility field. |
 | `station.workspace` | string | — | deprecated | Legacy compatibility field. |
@@ -27,11 +27,11 @@
 | `station.ros_overlay` | string | — |  | Colcon install space built for the Conda Python and RoboStack Humble. |
 | `station.input_source` | string | — |  | Input source checkout used to build the independent mirror. |
 | `station.input_mirror` | string | — |  | Independent ROS input mirror path. |
-| `station.can_roles` | object | — |  | station.can roles settings. |
-| `station.can_roles.linkerta` | object | — |  | station.can roles.linkerta settings. |
+| `station.can_roles` | object | — |  | Station.can roles settings. |
+| `station.can_roles.linkerta` | object | — |  | Station.can roles.linkerta settings. |
 | `station.can_roles.linkerta.usb_path` | string | — |  | USB topology suffix used to resolve the LinkerTa CAN interface. |
 | `station.can_roles.linkerta.interface` | string | — |  | Explicit LinkerTa CAN interface override. Empty uses the USB path. |
-| `station.can_roles.<key>` | object | — |  | station.can roles.linkerta settings. |
+| `station.can_roles.<key>` | object | — |  | Station.can roles.linkerta settings. |
 | `station.can_roles.<key>.usb_path` | string | — |  | USB topology suffix used to resolve the LinkerTa CAN interface. |
 | `station.can_roles.<key>.interface` | string | — |  | Explicit LinkerTa CAN interface override. Empty uses the USB path. |
 | `station.input_log_root` | string | — |  | Input process log root. |
@@ -43,7 +43,7 @@
 | `station.left_can` | string | — | deprecated | Legacy compatibility field. |
 | `station.right_can` | string | — | deprecated | Legacy compatibility field. |
 | `station.hand_joint` | string | — | deprecated | Legacy compatibility field. |
-| `camera` | object | — |  | camera settings. |
+| `camera` | object | — |  | Camera settings. |
 | `camera.usb_ports` | object | — |  | Host USB ports define camera roles. Replacing a camera on the same port needs no configuration change. |
 | `camera.usb_ports.camera_1` | string | — | pattern `"^$\|^[1-9][0-9]*-[1-9][0-9]*(\\.[1-9][0-9]*)*$"` | Host USB port path. Use the USB device component shown under /sys/bus/usb/devices. |
 | `camera.usb_ports.camera_2` | string | — | pattern `"^$\|^[1-9][0-9]*-[1-9][0-9]*(\\.[1-9][0-9]*)*$"` | Host USB port path. Use the USB device component shown under /sys/bus/usb/devices. |
@@ -56,13 +56,13 @@
 | `camera.remote_port` | integer | — | deprecated | Legacy compatibility field. |
 | `camera.ros_domain_id` | integer | — |  | ROS domain for camera processes. |
 | `camera.ego_web_script` | string | — |  | Existing RGB-D web recording tool path. |
-| `udp` | object | — |  | udp settings. |
+| `udp` | object | — |  | Udp settings. |
 | `udp.bind_host` | string | — |  | Collection UDP receive bind address. |
 | `udp.peer_host` | string | — |  | UDP forwarding destination address. |
 | `udp.source_host` | string | — | deprecated | Legacy compatibility field. |
 | `udp.port` | integer | — |  | Collection and forwarding UDP port. |
 | `udp.allow_sources` | array of string | — |  | Allowed UDP source addresses. Empty leaves the existing source filter unset. |
-| `operator` | object | — |  | operator settings. |
+| `operator` | object | — |  | Operator settings. |
 | `operator.aux_min_fps` | integer | — | minimum `0`, maximum `60` | Minimum live update rate for each subscribed simulated auxiliary view, capped at its declared fps. Positive values can delay the next main frame. |
 | `operator.main_view_renderer` | object | — |  | Renderer for the simulated main operator stream. Sampling, denoising and depth apply to RT. |
 | `operator.main_view_renderer.renderer` | `"raster"`, `"rt"` | — |  |  |
@@ -73,14 +73,14 @@
 | `operator.port` | integer | — |  | Operator HTTP server port. |
 | `operator.browser_url` | string | — | deprecated | Legacy compatibility field. |
 | `operator.debug_url` | string | — | deprecated | Legacy compatibility field. |
-| `network` | object | — |  | network settings. |
+| `network` | object | — |  | Network settings. |
 | `network.proxy_url` | string | — | deprecated | Legacy compatibility field. |
-| `snapshots` | object | — |  | snapshots settings. |
+| `snapshots` | object | — |  | Snapshots settings. |
 | `snapshots.delay_s` | number | — |  | Default snapshot countdown in seconds. |
 | `snapshots.width` | integer | — |  | Snapshot image width in pixels. |
 | `snapshots.height` | integer | — |  | Snapshot image height in pixels. |
 | `snapshots.max_bytes` | integer | — |  | Maximum snapshot response size in bytes. |
-| `collection` | object | — |  | collection settings. |
+| `collection` | object | — |  | Collection settings. |
 | `collection.motion_profile` | string | — |  | Collection joint motion profile selector. |
 | `collection.backend` | string | — |  | Default backend offered by the collection console. |
 | `collection.source` | string | — |  | Default input source offered by the collection console. |
@@ -99,13 +99,13 @@
 | `collection.resource_root` | string or null | — |  | Optional explicit task resource root. Null uses the existing resource resolution. |
 | `collection.arm_startup` | string | — |  | Simulation arm startup clamp selector. |
 | `collection.glove_prompt_language` | `"en"`, `"zh"` | — |  | Display language of the glove-recording protocol prompts. |
-| `deploy` | object | — |  | deploy settings. |
+| `deploy` | object | — |  | Deploy settings. |
 | `deploy.ssh_profile` | string | — | deprecated | Legacy compatibility field. |
 | `deploy.remote_dir` | string | — | deprecated | Legacy compatibility field. |
 | `deploy.repository` | string | — | deprecated | Legacy compatibility field. |
 | `workbenches` | object | — |  |  |
 | `workbenches.extra_root` | string | — |  | Local directory of workbench preset declarations. |
-| `real_robot` | object | — |  | real robot settings. |
+| `real_robot` | object | — |  | Real robot settings. |
 | `real_robot.observations` | object | — |  |  |
 | `real_robot.observations.<key>` | object | — |  |  |
 | `real_robot.observations.<key>.device` | string | yes | minimum length `1` |  |

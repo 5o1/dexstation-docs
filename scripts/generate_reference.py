@@ -197,6 +197,8 @@ def schema_rows(spec, schema_name, prefix=""):
         if child.get("deprecated"):
             description = "Legacy compatibility field."
         description = re.sub(r"; ([a-z])", lambda match: ". " + match[1].upper(), description)
+        if description:
+            description = description[0].upper() + description[1:]
         result.append((code(path), field_type(child),
                        "yes" if required else "—", constraints(child, defaults=schema_name != "site"),
                        " ".join(description.split()) if allowed(description) else ""))

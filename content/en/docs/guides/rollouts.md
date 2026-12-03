@@ -32,7 +32,7 @@ Use a service with commissioning and rollout support. Run the commands on the se
    curl -fsS "$api/rollouts/preflight/$job" | jq '{status, checked_ticks, total_ticks, error}'
    ```
 
-   the POST returns `202` and a `preflight_id`. Repeat the GET until `status` is `certified` or `failed`. If it fails, read `error` and correct the plan or configuration. If it succeeds, read the certificate, arrival times, and any reported warnings.
+   The POST returns `202` and a `preflight_id`. Repeat the GET until `status` is `certified` or `failed`. If it fails, read `error` and correct the plan or configuration. If it succeeds, read the certificate, arrival times, and warnings.
 
 ## Preview
 
@@ -45,12 +45,12 @@ Use a service with commissioning and rollout support. Run the commands on the se
    post rollouts/preview "$selection" | jq '{status, session_id}'
    ```
 
-   the response reports `starting` and a session ID. Watch the motion from CAM 3 and the overhead view. Check the final session state in `GET /api/v1/status`. Stop the preview if it needs to end early.
+   The response reports `starting` and a session ID. Watch the motion from CAM 3 and the overhead view. Check the final session state in `GET /api/v1/status`. Stop the preview if it needs to end early.
 
 ## Execute on the commissioned bench
 
 1. Follow the local motion authorization and workspace-clearance procedure. Stop the preview and select **Real robot**. Confirm that the real rollout stage is active and that measured joint angles still match the checked start pose. Use a new preflight if the plan, start pose, workbench, motion settings, or control build changed. Confirm the required camera archives for the station's rollout policy.
-2. With the on-site operator ready, submit `selection` to `POST /api/v1/rollouts/execute`. The request can also include `recording.cameras` with the allowed camera names for that station. a successful admission returns `202` with `status: arming` and a session ID. Read status for readiness, a refusal, or execution. The session records the certified run.
+2. With the on-site operator ready, submit `selection` to `POST /api/v1/rollouts/execute`. Include `recording.cameras` to select supported camera names for the station. An accepted request returns `202` with `status: arming` and a session ID. Read status for readiness, a refusal, or execution. The session records the certified run.
 3. Confirm the final session state and locate the episode in **Events / episodes**. To stop the certified session early and finalize the recording, use **Stop session**. Follow the [real-robot stop procedure](real-robot.md#stop-during-operation) in an emergency.
 
 The [MCP reference](../reference/mcp.md) lists equivalent rollout tools.

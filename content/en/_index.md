@@ -4,7 +4,7 @@ title: dexstation documentation
 
 # dexstation documentation
 
-dexstation is a web console and collection runtime for dexterous manipulation. Use it to run a simulated or physical workbench, view its cameras and robot state, and save sessions as episodes.
+The dexstation workstation combines a web console with a collection runtime for dexterous manipulation. Use it to run a simulated or physical workbench, view its cameras and robot state, and save sessions as episodes.
 
 | I want to… | Where to start |
 | --- | --- |

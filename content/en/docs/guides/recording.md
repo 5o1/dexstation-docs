@@ -8,12 +8,12 @@ weight: 30
 ## Record and save
 
 1. Start a [simulation](simulation.md) or [real-robot session](real-robot.md). Check the camera views and the live input lights if you plan to move the robot. For real episodes, the bound recording cameras need to deliver frames.
-2. Select {{< control "record" >}} **Record (R)**. the recording group turns red and displays elapsed time and rows. If a health warning blocks the recording, restore the affected input and try again.
+2. Select {{< control "record" >}} **Record (R)**. The recording group turns red and displays elapsed time and rows. If a health warning blocks the recording, restore the affected input and try again.
 3. To mark what happened, press **N**, type a note, and select {{< control "add-note" >}} **Add note**.
-4. Select {{< control "stop-recording" >}} **Stop recording (S)**. the session keeps running while the episode is saved. Open {{< control "events-episodes" >}} **Events / episodes** and wait for the new row to show **Passed** under **Integrity / Void**. Check the note, duration, and row count on that row.
+4. Select {{< control "stop-recording" >}} **Stop recording (S)**. The session keeps running while the episode is saved. Open {{< control "events-episodes" >}} **Events / episodes** and wait for the new row to show **Passed** under **Integrity / Void**. Check the note, duration, and row count on that row.
 5. Select a camera's **MP4** link to download it. **Replay** opens the episode in the simulation runtime. Stop the current session before replaying. **Void** marks the row and keeps its files. **Export LeRobot** needs an eligible simulation episode with recorded command targets.
 
-{{< capture "recording" "Red recording group, elapsed counter, and red camera borders during an Empty table recording" "Recording in progress." >}}
+{{< capture "recording" "The red recording group and elapsed counter above a red border around CAM 3" "The red counter shows an active recording." >}}
 
 {{< capture "saved-episode" "Events / episodes showing a passed Empty table episode and a camera_3 MP4 link" "The saved episode has a note, an integrity result, and a camera video link." >}}
 

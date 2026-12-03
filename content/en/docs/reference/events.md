@@ -5,7 +5,7 @@ weight: 20
 
 # Event stream
 
-`GET /api/v1/events` opens a Server-Sent Events (SSE) stream. Each unnamed `message` contains a complete status snapshot serialized as JSON. The service sends a snapshot about every 50 ms, with a blank line between messages.
+A `GET /api/v1/events` request opens a Server-Sent Events (SSE) stream. Each unnamed `message` contains a complete status snapshot serialized as JSON. The service sends a snapshot about every 50 ms, with a blank line between messages.
 
 ```sh
 curl -N http://127.0.0.1:18880/api/v1/events
@@ -40,4 +40,4 @@ stream.onmessage = ({data}) => {
 
 After reconnecting, use the next full snapshot or fetch `GET /api/v1/status` to refresh state. Read the episode's `events.jsonl` for its persistent event journal.
 
-`server/handlers/status.py` publishes the stream. `server/handlers/state.py` builds both SSE and HTTP status.
+The handler in `server/handlers/status.py` publishes the stream. The state builder in `server/handlers/state.py` supplies both SSE and HTTP status.

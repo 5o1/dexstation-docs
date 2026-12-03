@@ -28,7 +28,7 @@ Configure the MCP client to launch the interpreter from that environment. Use th
 
 ## Tools
 
-**Both** means `simulation` and `real_robot`. `read` reads service state or saved resources. `sim_write` starts or changes a software job. `hardware` acts on a station device or real session.
+**Both** means `simulation` and `real_robot`. Tools marked `read` read service state or saved resources. Tools marked `sim_write` start or change software jobs. Tools marked `hardware` act on station devices or real sessions.
 
 The names, inputs, modes, and effects below come from the `TOOLS` declarations in `src/dexstation/mcp/server.py`. The result column follows the corresponding adapter methods.
 
@@ -62,9 +62,9 @@ To start Empty table in the station's configured simulation workbench, call `sta
 {"source": "udp", "task": "empty"}
 ```
 
-Read `status` until the session is running. Use `stop_session` with `{}` to end it. `config` with `{"section":"workbenches"}` reads just the workbench catalog.
+Read `status` until the session is running. Use `stop_session` with `{}` to end it. Call `config` with `{"section":"workbenches"}` to read the workbench catalog.
 
-- `recent_events` defaults to the last 20 entries. Pass `{"n":0}` for an empty list.
-- `sim_snapshot` starts a render and waits for publication. Pass `{"cameras":["camera_3"]}` to return only that PNG. Allow at least 240 seconds for the client call. Use `list_snapshots` to check publication after an adapter timeout.
-- For a bound real camera, `list_cameras` gives the USB port used by `camera_start`. Wait for the camera to become live before requesting `camera_snapshot`. `camera_frame` can read the current preview or an already saved photo.
+- The `recent_events` tool returns the last 20 entries by default. Pass `{"n":0}` for an empty list.
+- The `sim_snapshot` tool starts a render and waits for publication. Pass `{"cameras":["camera_3"]}` to return only that PNG. Allow at least 240 seconds for the client call. Use `list_snapshots` to check publication after an adapter timeout.
+- For a bound real camera, `list_cameras` gives the USB port used by `camera_start`. Wait for the camera to become live before requesting `camera_snapshot`. Use `camera_frame` to read the current preview or a saved photo.
 - A mode mismatch returns `mode`, allowed `modes`, `tool`, and `performed: false`. HTTP and transport errors return `isError: true` with the platform payload or `adapter_transport_error`. Check status before retrying a write after a transport failure.
