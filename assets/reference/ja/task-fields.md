@@ -1,7 +1,19 @@
 | フィールド | 型または値 | 必須 | 制約 | 説明 |
 | --- | --- | --- | --- | --- |
-| `recording` | オブジェクト | — |  | タスクレイヤーの形式名です。空のタスク以外では必須です。形式のバージョンはタスクが管理します。 |
-| `recording.format` | 文字列 | はい | 最小の長さ `1` |  |
+| `recording` | オブジェクト | — |  | `format` だけを指定すると共通のレコーダーを使います。ストリームを選択するには `mode` を指定します。タスク固有のレイヤー形式がある場合は `format` も指定できます。 |
+| `recording.format` | 文字列 | — | 最小の長さ `1` | タスクレイヤーの形式識別子です。`mode` を省略する場合は必須です。 |
+| `recording.mode` | `"extend"`, `"replace"` | — |  | `extend` は共通の収録内容を保持します。`replace` は選択したストリームとエピソードのメタデータ、クロックのサンプル行を保存します。 |
+| `recording.topics` | オブジェクトの配列 | — |  |  |
+| `recording.topics[].topic` | 文字列 | はい | 最小の長さ `1` | プラットフォームのトピック名またはシェル形式のパターンです。 |
+| `recording.topics[].encoder` | 文字列 | はい | 最小の長さ `1` | 登録済みのエンコーダー名または `module:Factory` です。 |
+| `recording.topics[].options` | オブジェクト | — |  | エンコーダー固有のオプションです。 |
+| `recording.cameras` | オブジェクトの配列 | — |  |  |
+| `recording.cameras[].name` | 文字列 | はい | 最小の長さ `1` | 現在のモードで宣言済みのカメラ名です。 |
+| `recording.cameras[].fps` | 整数 | はい | 最小値 `1`, 最大値 `60` | 保存時のフレームレートです。実機カメラでは最大 30 FPS です。 |
+| `recording.ros2` | オブジェクトの配列 | — |  |  |
+| `recording.ros2[].topic` | 文字列 | はい | 最小の長さ `1` | 外部の ROS2 トピック名です。 |
+| `recording.ros2[].type` | 文字列 | はい | 最小の長さ `1` | インストール済みの ROS2 メッセージ型です。例は `std_msgs/msg/String` です。 |
+| `recording.ros2[].encoder` | 文字列 | はい | 最小の長さ `1` | 登録済みのエンコーダー名または `module:Factory` です。 |
 | `schema` | `"dexhand-task-v1"` | はい |  |  |
 | `id` | 文字列 | はい | パターン `"^[a-z][a-z0-9_]*$"` |  |
 | `version` | 文字列 | はい | パターン `"^[0-9]+\\.[0-9]+$"` |  |

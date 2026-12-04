@@ -10,6 +10,8 @@
 | `rollout_execute` | `real_robot` | `hardware` | `certificate_id` (字符串, 必填) · `recording` (对象, 可选) | 实机执行回执，包含 `session_id`、`certificate_id` 和 `status`。 |
 | `measured_arm_joints` | `real_robot` | `read` | — | 实机服务缓存的手臂关节数据和时间信息对象。 |
 | `stop_real_session` | `real_robot` | `hardware` | — | 实机会话停止响应，包含 `state` 和 `safety`。 |
+| `list_topics` | 两种模式 | `read` | — | 当前会话的 `topics` 数组，各项包含 `name`、`last_stamp` 和 `rate_hz`。 |
+| `read_topic` | 两种模式 | `read` | `name` (字符串, 最小长度 `1`, 必填) | 指定话题最新样本的 `name`、`stamp` 和 `value`。没有样本时返回错误。 |
 | `list_cameras` | 两种模式 | `read` | — | 相机清单对象，包含声明和已绑定的相机。 |
 | `camera_start` | `real_robot` | `hardware` | `usb_port` (字符串, 必填) | 动作回执。读取状态以确认相机是否就绪。 |
 | `camera_snapshot` | `real_robot` | `hardware` | `camera_name` (字符串, 必填) · `label` (字符串, 可选) | 先返回含同帧元数据的 JSON 文本块，再返回保存的 PNG 图像块。 |

@@ -13,7 +13,7 @@ weight: 10
 
 ## 路由
 
-方法和路径两列取自公开版本 `1ef9035` 中的 `tests/fixtures/golden/routes.json`。输入和结果依据 `src/dexstation/server/app.py` 中的路由注册和 `server/handlers/` 中的处理函数编写。GET 路由会自动注册对应的 HEAD。WebSocket 握手使用 GET。
+方法和路径两列取自版本 `391277b` 中的 `tests/fixtures/golden/routes.json`。输入和结果依据 `src/dexstation/server/app.py` 中的路由注册和 `server/handlers/` 中的处理函数编写。GET 路由会自动注册对应的 HEAD。WebSocket 握手使用 GET。
 
 {{< source "http-routes.md" >}}
 

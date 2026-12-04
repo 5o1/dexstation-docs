@@ -9,7 +9,7 @@ weight: 50
 
 {{< capture "tabletop-cube" "Tabletop cube grasp の CAM 3 にキューブが映り、グリッドの下に Result、Height、Reset cube が並んでいる" "キューブは CAM 3 に、タスクのセルはグリッドの下に表示されます。" >}}
 
-1. `tabletop_cube_grasp/data/task.json` をタスクのディレクトリにコピーします。`schema` を `dexhand-task-v1` にし、一意の `id`、`title`、`version` を指定します。対応する作業台の ID を列挙します。対応する作業台をすべて許可する場合は `workbenches` を空の配列にします。オンラインシミュレーション用の `backends.sapien` を残します。空でないタスクには `recording.format` を設定し、データの読み取り時にタスクレイヤーを識別できるようにします。
+1. `tabletop_cube_grasp/data/task.json` をタスクのディレクトリにコピーします。`schema` を `dexhand-task-v1` にし、一意の `id`、`title`、`version` を指定します。対応する作業台の ID を列挙します。対応する作業台をすべて許可する場合は `workbenches` を空の配列にします。オンラインシミュレーション用の `backends.sapien` を残します。`recording.format` でタスクレイヤーを識別し、`recording.mode` で[収録するストリームを選択](recording.md#record-task-specific-data)します。
 2. `objects` に物体を定義します。名前付き座標系に対する配置を指定し、衝突を許す物体を定義します。ソースにあるキューブの例を以下に示します。`half_extents` で一辺を 5 cm に設定しています。ランダム化前は、`table_top` からの姿勢によって底面が作業面に接します。
 
    {{< source "cube-object.json" "json" >}}

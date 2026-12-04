@@ -10,6 +10,8 @@
 | `rollout_execute` | `real_robot` | `hardware` | `certificate_id` (string, required) · `recording` (object, optional) | Real execution receipt with `session_id`, `certificate_id`, and `status`. |
 | `measured_arm_joints` | `real_robot` | `read` | — | Cached arm joint and timing object from the real service. |
 | `stop_real_session` | `real_robot` | `hardware` | — | Real session stop response with `state` and `safety`. |
+| `list_topics` | Both | `read` | — | `topics` array with `name`, `last_stamp`, and `rate_hz` for the active session. |
+| `read_topic` | Both | `read` | `name` (string, minimum length `1`, required) | Latest `name`, `stamp`, and `value` for the requested topic. Returns an error when no sample exists. |
 | `list_cameras` | Both | `read` | — | Camera inventory object, including declared and bound cameras. |
 | `camera_start` | `real_robot` | `hardware` | `usb_port` (string, required) | Action receipt. Read status for camera readiness. |
 | `camera_snapshot` | `real_robot` | `hardware` | `camera_name` (string, required) · `label` (string, optional) | Same-frame metadata in a JSON text block, then the saved PNG as an image block. |

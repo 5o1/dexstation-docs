@@ -9,7 +9,7 @@ weight: 50
 
 {{< capture "tabletop-cube" "Tabletop cube grasp 的 CAM 3 中可见方块，网格下方有 Result、Height 和 Reset cube" "方块显示在 CAM 3 中，任务单元显示在网格下方。" >}}
 
-1. 将 `tabletop_cube_grasp/data/task.json` 复制到任务目录。将 `schema` 设置为 `dexhand-task-v1`，并填写唯一的 `id`、`title` 和 `version`。在 `workbenches` 中列出兼容的工作台 ID，或留空数组以接受所有兼容工作台。保留 `backends.sapien` 以支持在线仿真。为非空任务指定 `recording.format`，便于读取数据时识别对应的任务层。
+1. 将 `tabletop_cube_grasp/data/task.json` 复制到任务目录。将 `schema` 设置为 `dexhand-task-v1`，并填写唯一的 `id`、`title` 和 `version`。在 `workbenches` 中列出兼容的工作台 ID，或留空数组以接受所有兼容工作台。保留 `backends.sapien` 以支持在线仿真。用 `recording.format` 标识任务层，用 `recording.mode` [选择录制的数据流](recording.md#record-task-specific-data)。
 2. 在 `objects` 中定义物体。选择命名坐标系确定物体位置，并声明它可与哪些物体发生碰撞。源码中的方块示例如下。`half_extents` 对应 5 cm 的边长。随机化前，`table_top` 坐标系中的位姿使方块底面落在台面上。
 
    {{< source "cube-object.json" "json" >}}

@@ -1,7 +1,19 @@
 | Field | Type or values | Required | Constraints | Description |
 | --- | --- | --- | --- | --- |
-| `recording` | object | — |  | Task layer format name. Required for any task other than empty. The task owns its format version. |
-| `recording.format` | string | yes | minimum length `1` |  |
+| `recording` | object | — |  | Use `format` alone for the global recorder. To select streams, set `mode` and include `format` if the task owns a layer format. |
+| `recording.format` | string | — | minimum length `1` | Task layer format identifier. Required when `mode` is omitted. |
+| `recording.mode` | `"extend"`, `"replace"` | — |  | Use `extend` to keep the global recording or `replace` to keep episode metadata and clock rows with the selected streams. |
+| `recording.topics` | array of object | — |  |  |
+| `recording.topics[].topic` | string | yes | minimum length `1` | Platform topic name or shell-style pattern. |
+| `recording.topics[].encoder` | string | yes | minimum length `1` | Registered encoder name or `module:Factory`. |
+| `recording.topics[].options` | object | — |  | Encoder-specific options. |
+| `recording.cameras` | array of object | — |  |  |
+| `recording.cameras[].name` | string | yes | minimum length `1` | Declared camera name for the active mode. |
+| `recording.cameras[].fps` | integer | yes | minimum `1`, maximum `60` | Archive frames per second. The real camera archive supports up to 30. |
+| `recording.ros2` | array of object | — |  |  |
+| `recording.ros2[].topic` | string | yes | minimum length `1` | External ROS2 topic name. |
+| `recording.ros2[].type` | string | yes | minimum length `1` | Installed ROS2 message type, such as `std_msgs/msg/String`. |
+| `recording.ros2[].encoder` | string | yes | minimum length `1` | Registered encoder name or `module:Factory`. |
 | `schema` | `"dexhand-task-v1"` | yes |  |  |
 | `id` | string | yes | pattern `"^[a-z][a-z0-9_]*$"` |  |
 | `version` | string | yes | pattern `"^[0-9]+\\.[0-9]+$"` |  |

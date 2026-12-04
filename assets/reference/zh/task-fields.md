@@ -1,7 +1,19 @@
 | 字段 | 类型或取值 | 必填 | 约束 | 说明 |
 | --- | --- | --- | --- | --- |
-| `recording` | 对象 | — |  | 任务层的格式名称。非空任务必须提供此项，格式版本由任务维护。 |
-| `recording.format` | 字符串 | 是 | 最小长度 `1` |  |
+| `recording` | 对象 | — |  | 仅设置 `format` 时使用全局录制器。要选择数据流，请设置 `mode`。如果任务有自己的层格式，可以同时指定 `format`。 |
+| `recording.format` | 字符串 | — | 最小长度 `1` | 任务层格式标识符。省略 `mode` 时必填。 |
+| `recording.mode` | `"extend"`, `"replace"` | — |  | `extend` 保留全局录制内容。`replace` 保存选中的数据流、片段元数据和时钟采样行。 |
+| `recording.topics` | 对象数组 | — |  |  |
+| `recording.topics[].topic` | 字符串 | 是 | 最小长度 `1` | 平台话题名称或 shell 风格的匹配模式。 |
+| `recording.topics[].encoder` | 字符串 | 是 | 最小长度 `1` | 已注册的编码器名称或 `module:Factory`。 |
+| `recording.topics[].options` | 对象 | — |  | 编码器专用选项。 |
+| `recording.cameras` | 对象数组 | — |  |  |
+| `recording.cameras[].name` | 字符串 | 是 | 最小长度 `1` | 当前模式下已声明的相机名称。 |
+| `recording.cameras[].fps` | 整数 | 是 | 最小值 `1`, 最大值 `60` | 归档帧率。实机相机归档最高支持 30 FPS。 |
+| `recording.ros2` | 对象数组 | — |  |  |
+| `recording.ros2[].topic` | 字符串 | 是 | 最小长度 `1` | 外部 ROS2 话题名称。 |
+| `recording.ros2[].type` | 字符串 | 是 | 最小长度 `1` | 已安装的 ROS2 消息类型，例如 `std_msgs/msg/String`。 |
+| `recording.ros2[].encoder` | 字符串 | 是 | 最小长度 `1` | 已注册的编码器名称或 `module:Factory`。 |
 | `schema` | `"dexhand-task-v1"` | 是 |  |  |
 | `id` | 字符串 | 是 | 匹配模式 `"^[a-z][a-z0-9_]*$"` |  |
 | `version` | 字符串 | 是 | 匹配模式 `"^[0-9]+\\.[0-9]+$"` |  |

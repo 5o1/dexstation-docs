@@ -57,3 +57,65 @@ ffprobe -v error -select_streams v:0 \
 ```
 
 コーデック、フレームサイズ、映像の長さが表示されます。表示されたコーデックに対応するプレーヤーで開き、映像の長さとカメラ名をエピソードのマニフェストと照合します。
+
+## タスク固有のデータを収録する {#record-task-specific-data}
+
+### 1. `task.json` でストリームを宣言する
+
+[タスクプロファイル](../reference/task.md)に `recording` オブジェクトを追加します。`tabletop_cube_grasp` は次の宣言でキューブの高さと `table` カメラの映像を収録します。
+
+```json
+{
+  "recording": {
+    "format": "tabletop-cube-grasp-rec-v1",
+    "mode": "extend",
+    "topics": [
+      {
+        "topic": "tabletop/cube_height_m",
+        "encoder": "dexstation.task_plugins.tabletop_cube_grasp:CubeHeightCsv"
+      }
+    ],
+    "cameras": [{"name": "table", "fps": 30}]
+  }
+}
+```
+
+- `mode` を `extend` にすると、共通の収録内容に指定したストリームが加わります。軌跡のリプレイや LeRobot エクスポートには `extend` を使います。`replace` にすると、指定したストリームとエピソードのメタデータ、クロックのサンプル行を保存します。`recording` オブジェクトがない `empty` タスクや、`format` だけを宣言したタスクでは、共通のレコーダーを使います。
+- `topics` の各項目に、プラットフォームのトピック名またはシェル形式のパターンと `encoder` を指定します。エンコーダー固有の設定は `options` に指定できます。
+- `cameras` の各項目に、宣言済みカメラの名前と保存時のフレームレート `fps` を指定します。シミュレーションカメラは 1–60 FPS、割り当て済みの実機カメラは 1–30 FPS です。選択したカメラは指定のレートで収録されます。選択した実機カメラは静止画の PNG に代えて動画を収録します。
+- 外部の ROS2 メッセージを収録するには、`recording` に `ros2` 配列を追加します。各項目に `topic`、インストール済みのメッセージ型 `type`、`encoder` を指定します。指定例は `{"topic":"/task/state","type":"std_msgs/msg/String","encoder":"jsonl"}` です。レコーダーはエピソードの収録中にセンサーデータ用の QoS で購読し、デコードしたメッセージをエンコーダーに渡します。
+
+### 2. タスクプラグインから公開する
+
+[タスクパッケージ](plugins.md)から `observe(context, observation)` をエクスポートします。組み込みのキューブタスクはキューブの姿勢から高さを取り出し、メートル単位で公開します。
+
+```python
+def observe(context, observation):
+    pose = observation.object_poses.get("cube")
+    if pose is not None:
+        context.topics.publish("tabletop/cube_height_m", float(pose[2]))
+```
+
+`publish(topic, value, *, stamp=None)` は値をコピーします。JSON に変換できるデータか NumPy 配列を渡します。既定のタイムスタンプには直近の制御周期の `sim_time_s` とホストの `monotonic_ns` が入ります。シミュレーションのクロックが設定されるまで `sim_time_s` は null です。タスクのアクションや入力ソースのファクトリーからも `context.topics` を通じて公開できます。
+
+### 3. エンコーダーを選択または登録する
+
+`jsonl` はサンプルを 1 行ずつ JSON で保存し、`topic`、`stamp`、`value` を記録します。形状とデータ型が固定の数値や真偽値のサンプルには `npz` を使います。`options.chunk_size` でチャンクごとのサンプル数を指定できます。既定値は 128 です。
+
+独自のエンコーダーには `open(episode_dir, spec)` を持つファクトリーを用意します。`write(sample)` と `close()` を持つライターを返します。ファイルは `spec.directory` 以下に書き込みます。`TopicSample` には `topic`、`value`、`stamp` が入ります。上の宣言では `module:Factory` のパスで `CubeHeightCsv` を読み込みます。短い名前を使うには、次のフックをタスクパッケージからエクスポートし、そのトピックの `encoder` を `cube_height_csv` に設定します。
+
+```python
+from dexstation.task_plugins.tabletop_cube_grasp import CubeHeightCsv
+
+
+def configure_recording(context):
+    context.recording.register_encoder("cube_height_csv", CubeHeightCsv)
+```
+
+### 4. 保存されたストリームを読み取る
+
+**Simulation** で **Tabletop cube grasp** を開始します。[HTTP のトピック一覧](../reference/http.md#ルート)または MCP の [`list_topics`](../reference/mcp.md#ツール)で、ライブトピック `tabletop/cube_height_m` が表示されることを確認します。最新のサンプルを読むには、`GET /api/v1/topics/tabletop%2Fcube_height_m` を使うか、`{"name":"tabletop/cube_height_m"}` を渡して `read_topic` を呼び出します。
+
+エピソードを[収録して保存](#収録して保存する)し、`tabletop_cube_grasp/` 以下のエピソードディレクトリを開きます。`streams/` 以下のディレクトリには宣言順に番号が付き、プラットフォームのトピックが ROS2 トピックより先に並びます。この例では `streams/000/cube_height.csv` に `sim_time_s`、`monotonic_ns`、`height_m` を書き込みます。`jsonl` エンコーダーは各ストリームのディレクトリに `samples.jsonl` を書き込みます。`npz` エンコーダーは番号付きの `.npz` チャンクを書き込みます。
+
+収録したカメラのファイルは `episode.json` の `camera_videos` で確認します。`integrity.json` の `task_streams` では、各ストリームのディレクトリ、書き込んだサンプル数と欠落したサンプル数、エンコーダーや ROS2 のエラーを確認します。

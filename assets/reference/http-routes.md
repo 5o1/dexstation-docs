@@ -50,6 +50,8 @@
 | GET, HEAD | `/api/v1/status` | — | Full status snapshot including session, recording, parts, stream, disk, and recent control events. |
 | POST | `/api/v1/task/action` | `action` (string), optional `params` (object). | Task action receipt. 409 if the action forbids use during recording. |
 | GET, HEAD | `/api/v1/tasks/{task_id}/cells` | Path: `task_id`. Query: optional `workbench` ID. | `cells`, `panes`, and `actions`, with served module and CSS paths. |
+| GET, HEAD | `/api/v1/topics` | — | `topics` array with `name`, `last_stamp`, and `rate_hz` for the active session. Empty when no session is running. |
+| GET, HEAD | `/api/v1/topics/{name}` | Path parameter `name` is the topic name. URL-encode it. | Latest `name`, `stamp`, and `value`. HTTP 404 when no sample exists and HTTP 422 when the value is unavailable. |
 | GET, HEAD | `/api/v1/twin/still.png` | Query: optional `camera`, `workbench`, `task`, and `scene`. | PNG still for the selected twin scene. |
 | POST | `/api/v1/view` | `view` (primary camera name). | Current state after selecting the main camera. |
 | GET, HEAD | `/aux-video` | Query: optional `stream`. | WebSocket allocation messages or binary frames for an allocated stream. |

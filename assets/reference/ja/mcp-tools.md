@@ -10,6 +10,8 @@
 | `rollout_execute` | `real_robot` | `hardware` | `certificate_id` (文字列, 必須) · `recording` (オブジェクト, 省略可) | 実機実行の受理結果です。`session_id`、`certificate_id`、`status` が含まれます。 |
 | `measured_arm_joints` | `real_robot` | `read` | — | 実機サービスがキャッシュしたアームの関節値と時刻を含むオブジェクトです。 |
 | `stop_real_session` | `real_robot` | `hardware` | — | 実機セッション停止の応答です。`state` と `safety` が含まれます。 |
+| `list_topics` | 両モード | `read` | — | 現在のセッションの `topics` 配列です。各項目には `name`、`last_stamp`、`rate_hz` が入ります。 |
+| `read_topic` | 両モード | `read` | `name` (文字列, 最小の長さ `1`, 必須) | 指定したトピックの最新サンプルの `name`、`stamp`、`value` です。サンプルがない場合はエラーを返します。 |
 | `list_cameras` | 両モード | `read` | — | 宣言済みと割り当て済みのカメラを含む一覧オブジェクトです。 |
 | `camera_start` | `real_robot` | `hardware` | `usb_port` (文字列, 必須) | アクションの受理結果です。カメラの準備状況はステータスを読み取って確認します。 |
 | `camera_snapshot` | `real_robot` | `hardware` | `camera_name` (文字列, 必須) · `label` (文字列, 省略可) | 同じフレームのメタデータが JSON テキストブロックに入り、保存した PNG が画像ブロックとして続きます。 |
