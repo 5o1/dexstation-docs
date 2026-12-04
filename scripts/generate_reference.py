@@ -10,7 +10,7 @@ import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "assets/reference"
-REVISION = "1ef9035cd11b6d4fb7b0fd5ff77820af0969fd8b"
+REVISION = "391277ba2683a3aa82a269e35a658d1eeefe1d81"
 SCHEMAS = "src/dexstation/contracts/schemas/"
 WEB = "src/dexstation/server/web/"
 
@@ -20,6 +20,17 @@ SITE_OMISSIONS = {"operator.cap_letters", "camera.serials", "camera.camera_3"}
 DESCRIPTIONS = {
     ("camera", "real"): "Physical camera binding and calibration references.",
     ("site", "simulation.resources"): "Optional resource root for task assets. Leave empty to use the workspace.",
+    ("task", "recording"): "Use `format` alone for the global recorder. To select streams, set `mode` and include `format` if the task owns a layer format.",
+    ("task", "recording.format"): "Task layer format identifier. Required when `mode` is omitted.",
+    ("task", "recording.mode"): "Use `extend` to keep the global recording or `replace` to keep episode metadata and clock rows with the selected streams.",
+    ("task", "recording.topics[].topic"): "Platform topic name or shell-style pattern.",
+    ("task", "recording.topics[].encoder"): "Registered encoder name or `module:Factory`.",
+    ("task", "recording.topics[].options"): "Encoder-specific options.",
+    ("task", "recording.cameras[].name"): "Declared camera name for the active mode.",
+    ("task", "recording.cameras[].fps"): "Archive frames per second. The real camera archive supports up to 30.",
+    ("task", "recording.ros2[].topic"): "External ROS2 topic name.",
+    ("task", "recording.ros2[].type"): "Installed ROS2 message type, such as `std_msgs/msg/String`.",
+    ("task", "recording.ros2[].encoder"): "Registered encoder name or `module:Factory`.",
 }
 
 # Read and write shapes come from server/app.py and server/handlers/.
@@ -81,6 +92,8 @@ HTTP = {
     "/status": ("", "Full status snapshot including session, recording, parts, stream, disk, and recent control events."),
     "/task/action": ("`action` (string), optional `params` (object).", "Task action receipt. 409 if the action forbids use during recording."),
     "/tasks/{task_id}/cells": ("Path: `task_id`. Query: optional `workbench` ID.", "`cells`, `panes`, and `actions`, with served module and CSS paths."),
+    "/topics": ("", "`topics` array with `name`, `last_stamp`, and `rate_hz` for the active session. Empty when no session is running."),
+    "/topics/{name}": ("Path parameter `name` is the topic name. URL-encode it.", "Latest `name`, `stamp`, and `value`. HTTP 404 when no sample exists and HTTP 422 when the value is unavailable."),
     "/twin/still.png": ("Query: optional `camera`, `workbench`, `task`, and `scene`.", "PNG still for the selected twin scene."),
     "/view": ("`view` (primary camera name).", "Current state after selecting the main camera."),
 }
@@ -98,6 +111,8 @@ MCP_OUTPUT = {
     "rollout_execute": "Real execution receipt with `session_id`, `certificate_id`, and `status`.",
     "measured_arm_joints": "Cached arm joint and timing object from the real service.",
     "stop_real_session": "Real session stop response with `state` and `safety`.",
+    "list_topics": "`topics` array with `name`, `last_stamp`, and `rate_hz` for the active session.",
+    "read_topic": "Latest `name`, `stamp`, and `value` for the requested topic. Returns an error when no sample exists.",
     "list_cameras": "Camera inventory object, including declared and bound cameras.",
     "camera_start": "Action receipt. Read status for camera readiness.",
     "camera_snapshot": "Same-frame metadata in a JSON text block, then the saved PNG as an image block.",
@@ -189,6 +204,9 @@ def schema_rows(spec, schema_name, prefix=""):
             return
         if "const" in child and not allowed(child["const"]):
             return
+        if schema_name == "task" and path == "recording":
+            # The descriptions explain both variants without repeating fields.
+            child = {key: value for key, value in child.items() if key != "oneOf"}
         description = DESCRIPTIONS.get((schema_name, path), child.get("description", ""))
         if schema_name == "site" and (child.get("deprecated") and "serial" in description.lower()):
             return

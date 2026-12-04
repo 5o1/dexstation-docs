@@ -50,6 +50,8 @@
 | GET, HEAD | `/api/v1/status` | — | セッション、収録、部位、ストリーム、ディスク、最近の制御イベントを含む完全な状態スナップショットです。 |
 | POST | `/api/v1/task/action` | `action`（文字列）。`params`（オブジェクト）は省略できます。 | タスクアクションの受理結果です。収録中の実行が禁止されているアクションには 409 を返します。 |
 | GET, HEAD | `/api/v1/tasks/{task_id}/cells` | パスパラメーターは `task_id` です。クエリには作業台 ID の `workbench` を指定できます。 | `cells`、`panes`、`actions` と、配信するモジュールや CSS のパスです。 |
+| GET, HEAD | `/api/v1/topics` | — | 現在のセッションの `topics` 配列です。各項目には `name`、`last_stamp`、`rate_hz` が入ります。実行中のセッションがない場合は空の配列を返します。 |
+| GET, HEAD | `/api/v1/topics/{name}` | パスパラメーター `name` にトピック名を URL エンコードして指定します。 | 最新サンプルの `name`、`stamp`、`value` です。サンプルがない場合は HTTP 404、値を取得できない場合は HTTP 422 を返します。 |
 | GET, HEAD | `/api/v1/twin/still.png` | クエリパラメーター `camera`、`workbench`、`task`、`scene` は省略できます。 | 選択したシミュレーションツインのシーンの PNG 静止画です。 |
 | POST | `/api/v1/view` | `view`（メインカメラ名）です。 | メインカメラの選択後の状態です。 |
 | GET, HEAD | `/aux-video` | 省略可能なクエリパラメーター `stream` です。 | WebSocket の割り当てメッセージ、または割り当て済みストリームのバイナリフレームです。 |

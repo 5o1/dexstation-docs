@@ -1,0 +1,5 @@
+{{- $status := .Get 0 -}}
+{{- if not (in (slice "off" "waiting" "following" "fault") $status) -}}
+  {{- errorf "Unknown status swatch %q in %s" $status .Page.Path -}}
+{{- end -}}
+<span class="console-legend console-status-swatch console-status-swatch--{{ $status }}" aria-hidden="true"></span>

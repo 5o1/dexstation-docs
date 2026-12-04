@@ -13,7 +13,7 @@ weight: 10
 
 ## ルート
 
-メソッドとパスの列は、公開リビジョン `1ef9035` の `tests/fixtures/golden/routes.json` に基づきます。入力と結果は `src/dexstation/server/app.py` のルート登録と `server/handlers/` 内のハンドラーに基づきます。GET ルートには HEAD も自動で登録されます。WebSocket のハンドシェイクには GET を使います。
+メソッドとパスの列は、リビジョン `391277b` の `tests/fixtures/golden/routes.json` に基づきます。入力と結果は `src/dexstation/server/app.py` のルート登録と `server/handlers/` 内のハンドラーに基づきます。GET ルートには HEAD も自動で登録されます。WebSocket のハンドシェイクには GET を使います。
 
 {{< source "http-routes.md" >}}
 

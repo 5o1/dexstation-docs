@@ -9,7 +9,7 @@ weight: 50
 
 {{< capture "tabletop-cube" "Tabletop cube grasp with the cube visible in CAM 3 and the task result, height, and Reset cube controls below the grid" "The cube appears in CAM 3, and the task cells appear below the grid." >}}
 
-1. Copy `tabletop_cube_grasp/data/task.json` into a task directory. Set `schema` to `dexhand-task-v1` and choose a unique `id`, `title`, and `version`. List compatible workbench IDs, or use an empty `workbenches` array for any compatible bench. Keep `backends.sapien` for online simulation. Assign a `recording.format` for a nonempty task so readers can identify its task layer.
+1. Copy `tabletop_cube_grasp/data/task.json` into a task directory. Set `schema` to `dexhand-task-v1` and choose a unique `id`, `title`, and `version`. List compatible workbench IDs, or use an empty `workbenches` array for any compatible bench. Keep `backends.sapien` for online simulation. Use `recording.format` to identify the task layer and `recording.mode` to [select streams](recording.md#record-task-specific-data).
 2. Define an object in `objects`. Place it relative to a named frame and declare which bodies it can collide with. The source example defines this cube. Its `half_extents` give a 5 cm side length. The `table_top` pose places its base on the surface before randomization.
 
    {{< source "cube-object.json" "json" >}}

@@ -3,6 +3,29 @@
   vertical-align: middle;
   margin-inline-end: .35rem;
 }
+.markdown td:first-child img.console-control-icon {
+  margin-inline-end: 0;
+}
+.markdown .console-status-swatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.markdown .console-status-swatch--off {
+  background-color: #9a978f;
+}
+.markdown .console-status-swatch--waiting {
+  background-color: #ffb000;
+}
+.markdown .console-status-swatch--following {
+  background-color: #3ddc84;
+}
+.markdown .console-status-swatch--fault {
+  background-color: #ff3b30;
+}
 .markdown .console-capture {
   margin: 1.5rem 0;
 }
@@ -22,6 +45,17 @@
 }
 .markdown :is(td, th) {
   overflow-wrap: anywhere;
+}
+.markdown table:has(.console-legend) :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.markdown table:has(.console-legend) :is(th, td):first-child {
+  min-width: 6.5rem;
+  white-space: nowrap;
+}
+.markdown table:has(.console-status-swatch) td:nth-child(2) {
+  white-space: nowrap;
 }
 @media (max-width: 44rem) {
   .markdown table:has(> thead > tr > th:nth-child(2):last-child) th:first-child {

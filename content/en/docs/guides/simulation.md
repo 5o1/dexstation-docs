@@ -41,7 +41,7 @@ weight: 10
 ## Run Empty table
 
 1. Select **Simulation**, **AR5 / G20 bimanual bench**, **Empty table**, **udp**, and **sapien**. Leave **Motion** on `auto` for the configured profile selection. Use **udp** to see the scene without a connected input producer. Start the producer separately when you want motion. For **replay**, choose a saved file in **Replay file**, or use **Replay** on an existing episode.
-2. Select {{< control "start-session" >}} **Start session**. The session chip reaches **Running**. CAM 3 shows the bench, and the status strip shows a frame rate. Session fields are read-only and display the settings in use.
+2. Select {{< control "start-session" >}} **Start session**. The session chip reaches **Running**. With live input, a part in **ARMS AND HANDS** shows yellow **Waiting** before its first command arrives or when its input goes stale. CAM 3 shows the bench, and the status strip shows a frame rate. Session fields are read-only and display the settings in use.
 3. Select {{< control "table-top" >}} **Table top view** to show the overhead pane. Select a camera's {{< control "enlarge" >}} **Enlarge** button and press **Esc** to restore it. The session clock keeps advancing as the layout changes.
 4. To save a run, follow [Record and read an episode](recording.md). When finished, select {{< control "stop-session" >}} **Stop session**. The session chip shows **Stopped**. Live video ends and the session settings become editable.
 

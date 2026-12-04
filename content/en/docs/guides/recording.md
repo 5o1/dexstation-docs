@@ -57,3 +57,65 @@ ffprobe -v error -select_streams v:0 \
 ```
 
 The output gives the codec, frame size, and clip duration. Open the file in a player that supports the reported codec. Compare its duration and camera name with the episode manifest.
+
+## Record task-specific data
+
+### 1. Declare the streams in `task.json`
+
+Add a `recording` object to the [task profile](../reference/task.md). The built-in `tabletop_cube_grasp` task records cube height and the `table` camera with this declaration.
+
+```json
+{
+  "recording": {
+    "format": "tabletop-cube-grasp-rec-v1",
+    "mode": "extend",
+    "topics": [
+      {
+        "topic": "tabletop/cube_height_m",
+        "encoder": "dexstation.task_plugins.tabletop_cube_grasp:CubeHeightCsv"
+      }
+    ],
+    "cameras": [{"name": "table", "fps": 30}]
+  }
+}
+```
+
+- Set `mode` to `extend` to add the declared streams to the global recording. Use `extend` for trajectory replay and LeRobot export. Set `mode` to `replace` to save the declared streams with episode metadata and clock rows. An `empty` task with no `recording` object uses the global recorder, as does a declaration with only `format`.
+- Give each `topics` entry a platform topic name or shell-style pattern, an `encoder`, and optional `options` for that encoder.
+- Give each `cameras` entry the name of a declared camera and its archive `fps`. Use 1–60 FPS for simulated cameras and 1–30 FPS for bound real cameras. A selected camera uses the declared rate. A selected real camera uses video in place of that camera's PNG capture.
+- To record external ROS2 messages, add a `ros2` array inside `recording`. Each entry takes a `topic`, an installed message `type`, and an `encoder`, for example `{"topic":"/task/state","type":"std_msgs/msg/String","encoder":"jsonl"}`. The recorder subscribes during the episode with sensor-data QoS and sends the decoded messages to the encoder.
+
+### 2. Publish from the task plugin
+
+Export `observe(context, observation)` from the [task package](plugins.md). The built-in cube task publishes height in meters from the cube pose.
+
+```python
+def observe(context, observation):
+    pose = observation.object_poses.get("cube")
+    if pose is not None:
+        context.topics.publish("tabletop/cube_height_m", float(pose[2]))
+```
+
+The `publish(topic, value, *, stamp=None)` method copies the value. Pass JSON-compatible data or a NumPy array. The default stamp contains the last control tick's `sim_time_s` and the host's `monotonic_ns`. The `sim_time_s` field is null until the simulation clock is set. Task actions and source factories can also publish through `context.topics`.
+
+### 3. Choose or register an encoder
+
+Use `jsonl` for one object per sample with `topic`, `stamp`, and `value`. Use `npz` for numeric or boolean samples with a fixed shape and dtype. Set `options.chunk_size` to control the number of samples per chunk. The default is 128.
+
+For a custom encoder, provide a factory with `open(episode_dir, spec)`. Return a writer with `write(sample)` and `close()`. Write files under `spec.directory`. Each `TopicSample` provides `topic`, `value`, and `stamp`. The declaration above loads `CubeHeightCsv` by its `module:Factory` path. To use a short name, export this hook from the task package and set the topic's `encoder` to `cube_height_csv`.
+
+```python
+from dexstation.task_plugins.tabletop_cube_grasp import CubeHeightCsv
+
+
+def configure_recording(context):
+    context.recording.register_encoder("cube_height_csv", CubeHeightCsv)
+```
+
+### 4. Read the saved stream
+
+Start **Tabletop cube grasp** in **Simulation**. Check that `tabletop/cube_height_m` appears in the live [HTTP topic catalog](../reference/http.md#routes) or MCP [`list_topics`](../reference/mcp.md#tools). Read the latest sample with `GET /api/v1/topics/tabletop%2Fcube_height_m` or call `read_topic` with `{"name":"tabletop/cube_height_m"}`.
+
+[Record and save](#record-and-save) an episode. Open its directory under `tabletop_cube_grasp/`. Stream directories are numbered under `streams/` in declaration order, with platform topics before ROS2 topics. This example writes `streams/000/cube_height.csv` with `sim_time_s`, `monotonic_ns`, and `height_m`. The `jsonl` encoder writes `samples.jsonl` in its stream directory. The `npz` encoder writes numbered `.npz` chunks.
+
+Read `camera_videos` in `episode.json` to find the recorded camera files. Check `task_streams` in `integrity.json` for each stream's directory, samples written, dropped samples, and encoder or ROS2 errors.

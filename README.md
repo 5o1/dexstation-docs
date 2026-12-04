@@ -12,7 +12,7 @@ hugo server
 
 Build under a URL prefix with `hugo --minify --baseURL https://example.org/docs/` when publishing there.
 
-The plugin, API, and configuration references follow dexstation public commit `1ef9035`. Regenerate the tables, source snippets, and icons from a checkout of that revision.
+The generated references use dexstation commit `391277b`. Regenerate the tables, source snippets, and icons from a checkout that contains that revision.
 
 ```sh
 python3 scripts/generate_reference.py /path/to/dexstation_public

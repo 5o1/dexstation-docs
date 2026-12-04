@@ -13,7 +13,7 @@ Call the service on its loopback URL or through a forwarded port. API routes sta
 
 ## Routes
 
-The method and path columns come from `tests/fixtures/golden/routes.json` at public revision `1ef9035`. Inputs and results come from the route registrations in `src/dexstation/server/app.py` and the handlers under `server/handlers/`. GET routes have an automatically registered HEAD. A WebSocket handshake uses GET.
+The method and path columns come from `tests/fixtures/golden/routes.json` at revision `391277b`. Inputs and results come from the route registrations in `src/dexstation/server/app.py` and the handlers under `server/handlers/`. GET routes have an automatically registered HEAD. A WebSocket handshake uses GET.
 
 {{< source "http-routes.md" >}}
 

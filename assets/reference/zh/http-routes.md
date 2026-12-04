@@ -50,6 +50,8 @@
 | GET, HEAD | `/api/v1/status` | — | 完整的状态快照，包含会话、录制、部件、视频流、磁盘和近期控制事件。 |
 | POST | `/api/v1/task/action` | `action`（字符串），可选 `params`（对象）。 | 任务动作回执。动作禁止在录制期间使用时返回 409。 |
 | GET, HEAD | `/api/v1/tasks/{task_id}/cells` | 路径参数 `task_id`；查询参数可选工作台 ID `workbench`。 | `cells`、`panes` 和 `actions`，以及服务提供的模块和 CSS 路径。 |
+| GET, HEAD | `/api/v1/topics` | — | 当前会话的 `topics` 数组，各项包含 `name`、`last_stamp` 和 `rate_hz`。会话未运行时返回空数组。 |
+| GET, HEAD | `/api/v1/topics/{name}` | 对路径参数 `name` 中的话题名称进行 URL 编码。 | 最新样本的 `name`、`stamp` 和 `value`。没有样本时返回 HTTP 404，无法读取值时返回 HTTP 422。 |
 | GET, HEAD | `/api/v1/twin/still.png` | 可选查询参数 `camera`、`workbench`、`task` 和 `scene`。 | 所选仿真孪生场景的 PNG 静态图像。 |
 | POST | `/api/v1/view` | `view`（主相机名称）。 | 选定主相机后的状态。 |
 | GET, HEAD | `/aux-video` | 可选查询参数 `stream`。 | WebSocket 分配消息，或已分配流的二进制帧。 |

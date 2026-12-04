@@ -57,3 +57,65 @@ ffprobe -v error -select_streams v:0 \
 ```
 
 输出包含视频的编解码格式、帧尺寸和时长。使用支持该格式的播放器打开文件，并与片段清单中的时长和相机名称核对。
+
+## 录制任务专有数据 {#record-task-specific-data}
+
+### 1. 在 `task.json` 中声明数据流
+
+在[任务配置](../reference/task.md)中添加 `recording` 对象。`tabletop_cube_grasp` 使用以下声明录制方块高度和 `table` 相机画面。
+
+```json
+{
+  "recording": {
+    "format": "tabletop-cube-grasp-rec-v1",
+    "mode": "extend",
+    "topics": [
+      {
+        "topic": "tabletop/cube_height_m",
+        "encoder": "dexstation.task_plugins.tabletop_cube_grasp:CubeHeightCsv"
+      }
+    ],
+    "cameras": [{"name": "table", "fps": 30}]
+  }
+}
+```
+
+- 将 `mode` 设为 `extend`，在全局录制的基础上加入声明的数据流。轨迹回放和 LeRobot 导出使用 `extend`。将 `mode` 设为 `replace`，保存声明的数据流、片段元数据和时钟采样行。没有 `recording` 对象的 `empty` 任务使用全局录制器。仅声明 `format` 时也使用全局录制器。
+- 在 `topics` 的每个条目中指定平台话题名称或 shell 风格的匹配模式、`encoder` 以及可选的编码器 `options`。
+- 在 `cameras` 的每个条目中指定已声明的相机名称及其归档帧率 `fps`。仿真相机使用 1–60 FPS，已绑定的实机相机使用 1–30 FPS。选中的相机按声明的帧率录制。选中的实机相机改为录制视频。
+- 要录制外部 ROS2 消息，在 `recording` 下添加 `ros2` 数组。每个条目包含 `topic`、已安装的消息类型 `type` 和 `encoder`，例如 `{"topic":"/task/state","type":"std_msgs/msg/String","encoder":"jsonl"}`。录制器在录制期间使用传感器数据 QoS 订阅话题，并将解码后的消息交给编码器。
+
+### 2. 从任务插件发布数据
+
+在[任务包](plugins.md)中导出 `observe(context, observation)`。内置方块任务从方块位姿中读取高度，并以米为单位发布。
+
+```python
+def observe(context, observation):
+    pose = observation.object_poses.get("cube")
+    if pose is not None:
+        context.topics.publish("tabletop/cube_height_m", float(pose[2]))
+```
+
+`publish(topic, value, *, stamp=None)` 会复制传入的值。传入可转换为 JSON 的数据或 NumPy 数组。默认时间戳包含最近一次控制周期的 `sim_time_s` 和主机的 `monotonic_ns`。仿真时钟设置前，`sim_time_s` 为 null。任务动作和输入源工厂也可以通过 `context.topics` 发布数据。
+
+### 3. 选择或注册编码器
+
+使用 `jsonl` 时，每个样本保存为一行 JSON，包含 `topic`、`stamp` 和 `value`。使用 `npz` 保存形状和数据类型固定的数值或布尔样本。用 `options.chunk_size` 指定每块的样本数，默认值为 128。
+
+自定义编码器的工厂提供 `open(episode_dir, spec)`，并返回带有 `write(sample)` 和 `close()` 的写入器。将文件写入 `spec.directory`。每个 `TopicSample` 包含 `topic`、`value` 和 `stamp`。上面的声明通过 `module:Factory` 路径加载 `CubeHeightCsv`。要使用短名称，在任务包中导出以下钩子，并将该话题的 `encoder` 设为 `cube_height_csv`。
+
+```python
+from dexstation.task_plugins.tabletop_cube_grasp import CubeHeightCsv
+
+
+def configure_recording(context):
+    context.recording.register_encoder("cube_height_csv", CubeHeightCsv)
+```
+
+### 4. 读取已保存的数据流
+
+在 **Simulation** 中启动 **Tabletop cube grasp**。通过 [HTTP 话题列表](../reference/http.md#路由)或 MCP 的 [`list_topics`](../reference/mcp.md#工具)确认实时话题 `tabletop/cube_height_m` 已经出现。使用 `GET /api/v1/topics/tabletop%2Fcube_height_m` 读取最新样本，或用 `{"name":"tabletop/cube_height_m"}` 调用 `read_topic`。
+
+[录制并保存](#录制和保存)一个采集片段。在 `tabletop_cube_grasp/` 下打开该片段的目录。`streams/` 下的目录按声明顺序编号，平台话题排在 ROS2 话题之前。此示例写入 `streams/000/cube_height.csv`，包含 `sim_time_s`、`monotonic_ns` 和 `height_m`。`jsonl` 编码器在相应目录中写入 `samples.jsonl`，`npz` 编码器写入编号的 `.npz` 分块。
+
+查看 `episode.json` 中的 `camera_videos` 查找录制的相机文件。查看 `integrity.json` 中的 `task_streams`，确认各数据流的目录、写入和丢弃的样本数，以及编码器或 ROS2 的错误。

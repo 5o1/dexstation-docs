@@ -41,7 +41,7 @@ weight: 10
 ## Empty table を実行する
 
 1. **Simulation**、**AR5 / G20 bimanual bench**、**Empty table**、**udp**、**sapien** を選びます。設定に従って動作プロファイルを選ばせるには、**Motion** を `auto` のままにします。入力の送出元を接続する前でも、**udp** でシーンを表示できます。ロボットを動かすときは送出元を別途起動します。**replay** を使う場合は **Replay file** で保存済みのファイルを選ぶか、既存エピソードの **Replay** を押します。
-2. {{< control "start-session" >}} **Start session** を選びます。セッションの状態表示が **Running** になります。CAM 3 に作業台が映り、ステータスバーにフレームレートが表示されます。セッションの項目は読み取り専用になり、適用中の設定が表示されます。
+2. {{< control "start-session" >}} **Start session** を選びます。セッションの状態表示が **Running** になります。リアルタイム入力を使う場合、最初の指令が届く前や入力の期限が切れたときは、**ARMS AND HANDS** の該当部位が黄の **Waiting** になります。CAM 3 に作業台が映り、ステータスバーにフレームレートが表示されます。セッションの項目は読み取り専用になり、適用中の設定が表示されます。
 3. {{< control "table-top" >}} **Table top view** で俯瞰ペインを表示します。カメラペインの {{< control "enlarge" >}} **Enlarge** を選び、**Esc** で元に戻します。レイアウトを変えている間もセッションのクロックは進みます。
 4. データを保存するには[エピソードを収録して読み取る](recording.md)の手順に従います。操作が終わったら {{< control "stop-session" >}} **Stop session** を押します。セッションが **Stopped** になり、ライブ映像が止まって設定を編集できるようになります。
 
