@@ -41,7 +41,7 @@ weight: 10
 ## 运行 Empty table
 
 1. 选择 **Simulation**、**AR5 / G20 bimanual bench**、**Empty table**、**udp** 和 **sapien**。保留 **Motion** 的 `auto`，让系统按配置选择运动方案。即使尚未启动输入发送端，也可以用 **udp** 查看场景。需要让机器人运动时，再单独启动发送端。使用 **replay** 时，从 **Replay file** 选择已保存的文件，或在已有采集片段上点击 **Replay**。
-2. 点击 {{< control "start-session" >}} **Start session**。会话状态变为 **Running**。CAM 3 显示工作台，状态条显示帧率。会话字段以只读方式显示当前生效的配置。
+2. 点击 {{< control "start-session" >}} **Start session**。会话状态变为 **Running**。使用实时输入时，在收到首条指令前或输入过期时，**ARMS AND HANDS** 中相应的部件显示黄色 **Waiting**。CAM 3 显示工作台，状态条显示帧率。会话字段以只读方式显示当前生效的配置。
 3. 点击 {{< control "table-top" >}} **Table top view** 打开俯视窗格。点击相机窗格的 {{< control "enlarge" >}} **Enlarge**，再按 **Esc** 恢复布局。切换布局时，会话时钟继续前进。
 4. 要保存数据，按[录制和读取采集片段](recording.md)操作。完成后点击 {{< control "stop-session" >}} **Stop session**。会话状态显示 **Stopped**，实时视频结束，会话配置恢复为可编辑。
 

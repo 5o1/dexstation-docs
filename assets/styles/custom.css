@@ -46,12 +46,16 @@
 .markdown :is(td, th) {
   overflow-wrap: anywhere;
 }
-.markdown table:has(.console-control-icon, .console-status-swatch) :is(th, td):first-child,
-.markdown table:has(.console-status-swatch) td:nth-child(2) {
+.markdown table:has(.console-legend) :is(th, td) {
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.markdown table:has(.console-legend) :is(th, td):first-child {
+  min-width: 6.5rem;
   white-space: nowrap;
 }
-.markdown table:has(.console-control-icon) :is(th, td):nth-child(2) {
-  overflow-wrap: normal;
+.markdown table:has(.console-status-swatch) td:nth-child(2) {
+  white-space: nowrap;
 }
 @media (max-width: 44rem) {
   .markdown table:has(> thead > tr > th:nth-child(2):last-child) th:first-child {
